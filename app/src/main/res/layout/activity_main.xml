@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E1113">
+
+    <LinearLayout
+        android:id="@+id/browse"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingStart="28dp"
+        android:paddingTop="22dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="18dp">
+
+        <LinearLayout
+            android:id="@+id/sidebar"
+            android:layout_width="210dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/sourceTitle"
+                    style="@style/Title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Sade IPTV" />
+
+                <ProgressBar
+                    android:id="@+id/progress"
+                    style="?android:attr/progressBarStyleSmall"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sourceSubtitle"
+                style="@style/Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Kanalların. Tek bir yerde." />
+
+            <TextView
+                style="@style/Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="ÜLKELER" />
+
+            <ListView
+                android:id="@+id/countries"
+                style="@style/List"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="6dp"
+                android:layout_weight="1"
+                android:nextFocusRight="@id/channels" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/channelPanel"
+            android:layout_width="330dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="18dp"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/search"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/field_bg"
+                android:hint="Tüm kanallarda ara"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:inputType="text"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:singleLine="true"
+                android:textColor="#F2F4F5"
+                android:textColorHint="#80FFFFFF"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/groups"
+                style="@style/Action"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:gravity="start|center_vertical"
+                android:text="Tüm kategoriler  ▾" />
+
+            <TextView
+                android:id="@+id/listCount"
+                style="@style/Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="0 kanal" />
+
+            <ListView
+                android:id="@+id/channels"
+                style="@style/List"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                android:nextFocusLeft="@id/countries"
+                android:nextFocusRight="@id/fullscreen" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/playerPanel"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="22dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/videoBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#060708">
+
+                <org.videolan.libvlc.util.VLCVideoLayout
+                    android:id="@+id/video"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:lineSpacingExtra="6dp"
+                    android:padding="24dp"
+                    android:text="Bir kanal seç, izlemeye başla."
+                    android:textColor="#9EA7AD"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/overlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:layout_margin="36dp"
+                    android:background="@drawable/overlay_bg"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/overlayTitle"
+                        style="@style/Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:id="@+id/overlaySubtitle"
+                        style="@style/Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/overlayHint"
+                        style="@style/Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="▲▼ kanal değiştir · OK bilgi · Geri: listeye dön"
+                        android:textColor="#7F8A90"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="14dp">
+
+                <TextView
+                    android:id="@+id/nowTitle"
+                    style="@style/Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Henüz kanal seçilmedi" />
+
+                <TextView
+                    android:id="@+id/nowSubtitle"
+                    style="@style/Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp" />
+
+                <TextView
+                    android:id="@+id/status"
+                    style="@style/Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Hazır" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/fullscreen"
+                        style="@style/Action"
+                        android:nextFocusLeft="@id/channels"
+                        android:text="⛶  Tam ekran" />
+
+                    <Button
+                        android:id="@+id/star"
+                        style="@style/Action"
+                        android:layout_marginStart="10dp"
+                        android:text="☆  Favori" />
+
+                    <Button
+                        android:id="@+id/retry"
+                        style="@style/Action"
+                        android:layout_marginStart="10dp"
+                        android:text="Yeniden bağlan" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/source"
+                        style="@style/Action"
+                        android:nextFocusLeft="@id/channels"
+                        android:text="Kaynak ekle" />
+
+                    <Button
+                        android:id="@+id/refresh"
+                        style="@style/Action"
+                        android:layout_marginStart="10dp"
+                        android:text="Listeyi yenile" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
